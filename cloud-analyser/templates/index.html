@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Security Analyser</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            margin: 0;
+            padding: 30px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #1e3c72;
+        }
+
+        .question {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f2f5fa;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #2a5298;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #eaf2ff;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Cloud Security Analyser</h1>
+    <p>Basic Cloud Security Configuration Assessment</p>
+
+    <form method="POST" action="/check">
+
+        <div class="question">
+            <p>1. Is public access enabled?</p>
+            <label>
+                <input type="radio" name="public_access" value="yes" required>
+                Yes
+            </label>
+            <label>
+                <input type="radio" name="public_access" value="no">
+                No
+            </label>
+        </div>
+
+        <div class="question">
+            <p>2. Is data encryption enabled?</p>
+            <label>
+                <input type="radio" name="encryption" value="yes" required>
+                Yes
+            </label>
+            <label>
+                <input type="radio" name="encryption" value="no">
+                No
+            </label>
+        </div>
+
+        <div class="question">
+            <p>3. Is MFA enabled?</p>
+            <label>
+                <input type="radio" name="mfa" value="yes" required>
+                Yes
+            </label>
+            <label>
+                <input type="radio" name="mfa" value="no">
+                No
+            </label>
+        </div>
+
+        <button type="submit">Check Security</button>
+
+    </form>
+
+    {% if checks %}
+    <div class="result">
+        <h2>Security Analysis Results</h2>
+
+        <h3>Risk Level: {{ risk_level }}</h3>
+
+        {% for item, status in checks.items() %}
+            <p>{{ item }}: {{ status }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
